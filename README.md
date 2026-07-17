@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Correxiko Finance Dashboard
 
-## Getting Started
+A friendly fractional CFO reporting page for **Correxiko**, a premium D2C
+collagen and supplement brand. This is a **static design/layout pass** —
+every number on screen is hardcoded demo data. There is no backend, no
+authentication, and no live data connections.
 
-First, run the development server:
+## Stack
+
+- **Next.js** (App Router) + TypeScript
+- **Tailwind CSS v4**
+- **shadcn/ui** for cards, tables, badges, toggles
+- **Recharts** for charts and sparklines
+- **Inter** via `next/font/google` throughout (no serif fonts)
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Layout
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+One continuous scrollable page — no sidebar, no section tabs. Sections stack
+vertically:
 
-## Learn More
+1. Company header + period toggle pills
+2. Top summary cards (Cash Runway, Profit Margin Trend, Expense Trend, Days Cash on Hand)
+3. Headline numbers with sparklines
+4. Expandable Profit & Loss
+5. Bank Balance + Tax position (side by side)
+6. Cash Flow chart
+7. Revenue by Channel + top SKUs
+8. D2C Metrics
+9. Working Capital
 
-To learn more about Next.js, take a look at the following resources:
+## Design direction
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Background `#F7F8F7`, white cards, soft 12–16px rounded corners
+- Thin light borders; subtle shadow on hover only
+- Muted forest green (`#1F4D3A`) for positive figures / “Good” badges
+- Muted brick red (`#9C4838`) for declines / “Needs attention”
+- Plain-English narrative sentence under headline stats throughout
