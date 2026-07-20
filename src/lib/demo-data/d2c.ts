@@ -17,36 +17,12 @@ export const D2C_KPIS: D2cKpiData[] = [
     sentence: "It's costing a bit more to win each new customer, mostly down to rising Meta ad costs.",
   },
   {
-    label: "AOV",
-    value: "£52.00",
-    changeLabel: "+1.9% vs last month",
+    label: "Customer LTV",
+    value: "£78.40",
+    changeLabel: "+5.1% vs last month",
     changeDirection: "up",
     isPositive: true,
-    sentence: "Shoppers are adding slightly more to their basket, likely helped by the bundle promotion.",
-  },
-  {
-    label: "Active Subscribers",
-    value: "2,340",
-    changeLabel: "+2.6% vs last month",
-    changeDirection: "up",
-    isPositive: true,
-    sentence: "The subscriber base keeps growing steadily, up from 1,800 twelve months ago.",
-  },
-  {
-    label: "Subscriber Churn",
-    value: "4.2%",
-    changeLabel: "-0.3 pts vs last month",
-    changeDirection: "down",
-    isPositive: true,
-    sentence: "Fewer subscribers are cancelling each month, a good sign that the product experience is landing well.",
-  },
-  {
-    label: "MRR from Subscriptions",
-    value: "£31,000",
-    changeLabel: "+3.4% vs last month",
-    changeDirection: "up",
-    isPositive: true,
-    sentence: "Recurring subscription revenue now covers a healthy chunk of fixed costs every month.",
+    sentence: "Lifetime value is climbing as more first-time buyers come back for a second or third order.",
   },
   {
     label: "LTV:CAC Ratio",
@@ -56,26 +32,53 @@ export const D2C_KPIS: D2cKpiData[] = [
     isPositive: true,
     sentence: "Customers are worth just over 3x what it costs to acquire them, comfortably above the 3x rule of thumb.",
   },
+  {
+    label: "AOV",
+    value: "£52.00",
+    changeLabel: "+1.9% vs last month",
+    changeDirection: "up",
+    isPositive: true,
+    sentence: "Shoppers are adding slightly more to their basket, likely helped by the bundle promotion.",
+  },
+  {
+    label: "Repeat Purchase Rate",
+    value: "38%",
+    changeLabel: "+2.0 pts vs last month",
+    changeDirection: "up",
+    isPositive: true,
+    sentence: "Nearly two in five customers place another order within 90 days — a healthy signal for ecommerce LTV.",
+  },
+  {
+    label: "New Customers",
+    value: "950",
+    changeLabel: "+3.8% vs last month",
+    changeDirection: "up",
+    isPositive: true,
+    sentence: "Acquisition volume is solid this month, with Meta and Google still bringing most of the new buyers.",
+  },
 ];
 
-export interface SubscriberPoint {
+export interface CacLtvPoint {
   month: string;
-  subscribers: number;
+  cac: number;
+  ltv: number;
 }
 
-export const SUBSCRIBER_GROWTH: SubscriberPoint[] = [
-  { month: "Aug 25", subscribers: 1800 },
-  { month: "Sep 25", subscribers: 1850 },
-  { month: "Oct 25", subscribers: 1895 },
-  { month: "Nov 25", subscribers: 1960 },
-  { month: "Dec 25", subscribers: 2050 },
-  { month: "Jan 26", subscribers: 2090 },
-  { month: "Feb 26", subscribers: 2120 },
-  { month: "Mar 26", subscribers: 2155 },
-  { month: "Apr 26", subscribers: 2190 },
-  { month: "May 26", subscribers: 2230 },
-  { month: "Jun 26", subscribers: 2280 },
-  { month: "Jul 26", subscribers: 2340 },
+// Trailing 12 months — LTV gently rising as repeat rates improve; CAC
+// drifts a little higher but stays well below LTV throughout.
+export const CAC_LTV_TREND: CacLtvPoint[] = [
+  { month: "Aug 25", cac: 21.2, ltv: 68.0 },
+  { month: "Sep 25", cac: 21.8, ltv: 69.2 },
+  { month: "Oct 25", cac: 22.4, ltv: 70.5 },
+  { month: "Nov 25", cac: 23.1, ltv: 72.8 },
+  { month: "Dec 25", cac: 24.0, ltv: 74.5 },
+  { month: "Jan 26", cac: 22.8, ltv: 73.2 },
+  { month: "Feb 26", cac: 23.2, ltv: 74.0 },
+  { month: "Mar 26", cac: 23.5, ltv: 75.1 },
+  { month: "Apr 26", cac: 23.8, ltv: 76.0 },
+  { month: "May 26", cac: 24.0, ltv: 76.8 },
+  { month: "Jun 26", cac: 24.2, ltv: 77.6 },
+  { month: "Jul 26", cac: 24.5, ltv: 78.4 },
 ];
 
 export interface ChannelCacRow {

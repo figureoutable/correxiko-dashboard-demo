@@ -24,7 +24,7 @@ function ebitdaOf(item: { grossProfit: number; totalOpex: number }): number {
 }
 
 // Hand-tuned, period-specific figures for the metrics that aren't derived
-// from the monthly P&L series (cash balance, CAC, churn). Kept small and
+// from the monthly P&L series (cash balance, CAC, LTV). Kept small and
 // plausible so the period pills visibly change the page without needing a
 // full simulation underneath.
 const CASH_BY_PERIOD: Record<PeriodKey, { value: number; prior: number; spark: number[] }> = {
@@ -41,11 +41,11 @@ const CAC_BY_PERIOD: Record<PeriodKey, { value: number; prior: number; spark: nu
   custom: { value: 23.2, prior: 20.1, spark: [20.1, 20.7, 21.3, 21.9, 22.4, 22.8, 23.0, 23.2] },
 };
 
-const CHURN_BY_PERIOD: Record<PeriodKey, { value: number; prior: number; spark: number[] }> = {
-  "this-month": { value: 4.2, prior: 5.8, spark: [5.1, 4.9, 4.8, 4.7, 4.6, 4.4, 4.3, 4.2] },
-  "this-quarter": { value: 4.4, prior: 5.9, spark: [5.3, 5.1, 4.9, 4.8, 4.6, 4.5, 4.4, 4.4] },
-  "this-fy": { value: 4.6, prior: 6.1, spark: [5.6, 5.4, 5.2, 5.0, 4.9, 4.8, 4.7, 4.6] },
-  custom: { value: 4.7, prior: 6.3, spark: [5.8, 5.6, 5.4, 5.2, 5.0, 4.9, 4.8, 4.7] },
+const LTV_BY_PERIOD: Record<PeriodKey, { value: number; prior: number; spark: number[] }> = {
+  "this-month": { value: 78.4, prior: 71.2, spark: [68.0, 69.2, 70.5, 72.8, 74.5, 75.1, 76.8, 78.4] },
+  "this-quarter": { value: 77.6, prior: 69.8, spark: [69.2, 70.5, 72.8, 74.0, 75.1, 76.0, 76.8, 77.6] },
+  "this-fy": { value: 76.2, prior: 66.4, spark: [66.4, 68.0, 70.5, 72.8, 74.0, 75.1, 75.8, 76.2] },
+  custom: { value: 75.4, prior: 64.8, spark: [64.8, 66.4, 68.0, 70.5, 72.8, 74.0, 74.8, 75.4] },
 };
 
 function periodMonths(period: PeriodKey) {
@@ -105,14 +105,14 @@ export function getHeadlineStats(period: PeriodKey): HeadlineStat[] {
 
   const cash = CASH_BY_PERIOD[period];
   const cac = CAC_BY_PERIOD[period];
-  const churn = CHURN_BY_PERIOD[period];
+  const ltv = LTV_BY_PERIOD[period];
 
   const revChange = pctChange(currentPnl.totalRevenue, priorPnl.totalRevenue);
   const gmChange = currentPnl.grossMarginPct - priorPnl.grossMarginPct;
   const ebitdaChange = pctChange(currentEbitda, priorEbitda);
   const cashChange = pctChange(cash.value, cash.prior);
   const cacChange = pctChange(cac.value, cac.prior);
-  const churnChange = pctChange(churn.value, churn.prior);
+  const ltvChange = pctChange(ltv.value, ltv.prior);
 
   return [
     {
@@ -161,13 +161,13 @@ export function getHeadlineStats(period: PeriodKey): HeadlineStat[] {
         "Acquisition costs have edged up year on year, mostly from Meta, but LTV still covers the spend comfortably.",
     },
     {
-      label: "Subscriber Churn",
-      value: `${churn.value.toFixed(1)}%`,
-      changeLabel: `${churnChange >= 0 ? "+" : ""}${churnChange.toFixed(1)}% vs last year`,
-      isPositive: churnChange <= 0,
-      sparkline: churn.spark,
+      label: "Customer LTV",
+      value: `£${ltv.value.toFixed(2)}`,
+      changeLabel: `${ltvChange >= 0 ? "+" : ""}${ltvChange.toFixed(1)}% vs last year`,
+      isPositive: ltvChange >= 0,
+      sparkline: ltv.spark,
       sentence:
-        "Fewer people are cancelling than this time last year, which is quietly one of the strongest retention signals on the page.",
+        "Each customer is worth more over their lifetime than a year ago, helped by stronger repeat purchase rates.",
     },
   ];
 }

@@ -3,7 +3,7 @@ export interface ChannelData {
   revenue: number;
   marginPct: number;
   newPct: number; // new customer share
-  repeatPct: number; // subscription / repeat share
+  repeatPct: number; // repeat / returning customer share
 }
 
 export const CHANNEL_REVENUE: ChannelData[] = [

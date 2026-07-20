@@ -25,7 +25,7 @@ import { HeadlineStatCard } from "./headline-stat-card";
 import { ExpandablePnlTable } from "./expandable-pnl-table";
 import { CashFlowSection } from "./cash-flow-section";
 import { ChannelRevenueChart } from "./channel-revenue-chart";
-import { SubscriberChart } from "./subscriber-chart";
+import { CacLtvChart } from "./cac-ltv-chart";
 import { D2cMetricCard } from "./d2c-metric-card";
 import { Narrative } from "./narrative";
 import { StatusBadge } from "./status-badge";
@@ -49,9 +49,9 @@ import {
   TOTAL_CHANNEL_REVENUE,
 } from "@/lib/demo-data/channels";
 import {
+  CAC_LTV_TREND,
   CHANNEL_CAC,
   D2C_KPIS,
-  SUBSCRIBER_GROWTH,
   TOTAL_MARKETING_SPEND,
   TOTAL_NEW_CUSTOMERS,
 } from "@/lib/demo-data/d2c";
@@ -221,7 +221,7 @@ export function DashboardPage() {
                 <CardHeader>
                   <CardTitle>Channel mix this month</CardTitle>
                   <CardDescription>
-                    Revenue, margin, and new vs subscription/repeat split by channel.
+                    Revenue, margin, and new vs repeat customer split by channel.
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="flex flex-col gap-5">
@@ -235,7 +235,7 @@ export function DashboardPage() {
                           <TableHead className="text-right">% of Total</TableHead>
                           <TableHead className="text-right">Gross Margin</TableHead>
                           <TableHead className="text-right">New</TableHead>
-                          <TableHead className="text-right">Subscription / Repeat</TableHead>
+                          <TableHead className="text-right">Repeat</TableHead>
                         </TableRow>
                       </TableHeader>
                       <TableBody>
@@ -322,14 +322,17 @@ export function DashboardPage() {
 
             <Card className="mt-4">
               <CardHeader>
-                <CardTitle>Active Subscriber Growth</CardTitle>
-                <CardDescription>Trailing 12 months, subscriber count</CardDescription>
+                <CardTitle>CAC vs Customer LTV</CardTitle>
+                <CardDescription>
+                  Trailing 12 months — what it costs to win a customer vs what they&apos;re worth
+                  over time.
+                </CardDescription>
               </CardHeader>
               <CardContent>
-                <SubscriberChart data={SUBSCRIBER_GROWTH} />
+                <CacLtvChart data={CAC_LTV_TREND} />
                 <Narrative className="mt-4">
-                  The subscriber base has grown from 1,800 to 2,340 over the last year — a steady
-                  climb with no big dips after the Christmas peak.
+                  LTV has risen from £68 to £78 over the year while CAC stayed in the low-to-mid
+                  £20s, so the gap between the two keeps widening in your favour.
                 </Narrative>
               </CardContent>
             </Card>
